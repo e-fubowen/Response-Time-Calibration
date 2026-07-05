@@ -302,15 +302,9 @@ for video_file in video_files:
 
 ## 📞 联系方式
 
-- 项目主页: https://github.com/yourusername/Response-Time-Calibration
-- 问题反馈: https://github.com/yourusername/Response-Time-Calibration/issues
-- 邮箱: your.email@example.com
-
-## 🙏 致谢
-
-- [Silero VAD](https://github.com/snakers4/silero-vad) - 语音活动检测模型
-- [FunASR](https://github.com/alibaba-damo-academy/FunASR) - 自动语音识别
-- [Librosa](https://librosa.org/) - 音频分析库
+- 项目主页: https://github.com/e-fubowen/Response-Time-Calibration
+- 问题反馈: https://github.com/e-fubowen/Response-Time-Calibration/issues
+- 邮箱: fubovn@163.com
 
 ---
 
