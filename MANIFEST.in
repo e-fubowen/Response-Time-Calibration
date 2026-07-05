@@ -1,0 +1,47 @@
+include README.md
+include LICENSE
+include requirements.txt
+include pyproject.toml
+include setup.py
+include MANIFEST.in
+
+# Include configuration files
+recursive-include config *.yaml *.yml *.json
+
+# Include documentation
+recursive-include docs *.md *.rst *.txt
+
+# Include example files
+recursive-include examples *.py *.yaml *.yml *.json *.wav *.mp4
+
+# Include test data
+recursive-include tests *.py *.wav *.mp4 *.yaml *.yml
+
+# Include source code
+recursive-include core *.py
+recursive-include utils *.py
+
+# Exclude compiled Python files
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.pyd
+global-exclude __pycache__
+
+# Exclude development files
+global-exclude .git*
+global-exclude .tox
+global-exclude .coverage
+global-exclude .pytest_cache
+global-exclude *.log
+
+# Exclude temporary files
+global-exclude *.tmp
+global-exclude *.temp
+global-exclude *.bak
+global-exclude *.swp
+global-exclude *.swo
+
+# Exclude OS generated files
+global-exclude .DS_Store
+global-exclude Thumbs.db
+global-exclude ehthumbs.db

@@ -1,0 +1,44 @@
+vad:
+  model: silero
+  min_speech_duration: 0.3
+  min_silence_duration: 0.5
+  energy_threshold: 0.01
+  frame_size_ms: 10
+
+classification:
+  clustering_method: dbscan
+  eps: 0.3
+  min_samples: 3
+  tts_stability_threshold: 0.15
+  duration_std_threshold: 0.5
+  min_segment_duration: 0.3
+
+onset_detection:
+  methods: [energy, phase, spectral, complex]
+  precision_target: "10ms"
+  enable_subpixel_refinement: true
+  sample_rate: 16000
+
+pairing:
+  min_gap: 0.1
+  max_wait: 10.0
+  wakeup_keywords: ["小爱同学", "小爱", "你好小爱", "小安逸同学", "小艾依同学", "小二一同学"]
+  exit_keywords: ["退出语音", "退出", "最初语音", "拜拜", "再见"]
+  clarification_keywords: ["请问", "您是想", "您是问", "您说的", "能不能", "可以吗"]
+
+asr:
+  model: funasr
+  language: zh
+  use_gpu: false
+  model_revision: "v2.0.4"
+
+output:
+  csv_filename: "response_times_auto.csv"
+  save_segments: true
+  segments_dir: "segments_auto"
+  precision_display: 2  # 小数点后位数
+
+processing:
+  use_cache: true
+  cache_dir: "./cache"
+  log_level: "INFO"

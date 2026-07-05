@@ -1,0 +1,210 @@
+# Example configuration for Response Time Calibration
+# This file demonstrates various configuration options and their effects
+
+# VAD (Voice Activity Detection) Configuration
+vad:
+  # VAD model to use (currently only 'silero' is supported)
+  model: silero
+  
+  # Minimum duration of speech segments to keep (in seconds)
+  # Segments shorter than this will be filtered out
+  min_speech_duration: 0.3
+  
+  # Minimum duration of silence between speech segments (in seconds)
+  # Helps separate distinct speech utterances
+  min_silence_duration: 0.5
+  
+  # Energy threshold for speech detection
+  # Lower values make detection more sensitive, higher values make it less sensitive
+  energy_threshold: 0.01
+  
+  # Frame size for VAD processing in milliseconds
+  # Smaller values provide better time resolution but increase processing time
+  frame_size_ms: 10
+
+# Speech Classification Configuration
+classification:
+  # Clustering method for speech classification
+  # Currently only 'dbscan' is supported
+  clustering_method: dbscan
+  
+  # DBSCAN eps parameter (neighborhood radius)
+  # Lower values create more clusters, higher values create fewer clusters
+  eps: 0.3
+  
+  # DBSCAN min_samples parameter
+  # Minimum number of samples to form a dense region
+  min_samples: 3
+  
+  # Stability threshold for TTS speech
+  # TTS speech segments with duration variation below this threshold are considered stable
+  tts_stability_threshold: 0.15
+  
+  # Standard deviation threshold for duration filtering
+  # Segments with duration variation above this threshold will be filtered
+  duration_std_threshold: 0.5
+  
+  # Minimum duration for speech segments to be classified
+  min_segment_duration: 0.3
+
+# Onset Detection Configuration
+onset_detection:
+  # List of detection methods to use
+  # Available methods: 'energy', 'phase', 'spectral', 'complex', 'zerocrossing'
+  # Using multiple methods improves accuracy but increases processing time
+  methods: [energy, phase, spectral, complex]
+  
+  # Target precision for onset detection
+  # Options: "1ms", "5ms", "10ms", "20ms"
+  precision_target: "10ms"
+  
+  # Enable sub-pixel refinement for more precise detection
+  # This improves accuracy but increases processing time
+  enable_subpixel_refinement: true
+  
+  # Sample rate for onset detection
+  # Higher sample rates provide better precision but increase memory usage
+  sample_rate: 16000
+
+# Interaction Pairing Configuration
+pairing:
+  # Minimum gap between user query and system response (in seconds)
+  # Helps separate distinct interactions
+  min_gap: 0.1
+  
+  # Maximum wait time for system response (in seconds)
+  # If no response is received within this time, the interaction is terminated
+  max_wait: 10.0
+  
+  # Keywords for detecting wakeup interactions
+  # These phrases indicate the start of a conversation
+  wakeup_keywords: 
+    - "小爱同学"
+    - "小爱"
+    - "你好小爱"
+    - "小安逸同学"
+    - "小艾依同学"
+    - "小二一同学"
+  
+  # Keywords for detecting exit interactions
+  # These phrases indicate the end of a conversation
+  exit_keywords:
+    - "退出语音"
+    - "退出"
+    - "最初语音"
+    - "拜拜"
+    - "再见"
+    - "结束"
+  
+  # Keywords for detecting clarification interactions
+  # These phrases indicate the user is asking for clarification
+  clarification_keywords:
+    - "请问"
+    - "您是想"
+    - "您是问"
+    - "您说的"
+    - "能不能"
+    - "可以吗"
+    - "什么意思"
+
+# ASR (Automatic Speech Recognition) Configuration
+asr:
+  # ASR model to use
+  # Currently only 'funasr' is supported
+  model: funasr
+  
+  # Language for speech recognition
+  # Options: 'zh' (Chinese), 'en' (English), 'auto' (auto-detect)
+  language: zh
+  
+  # Whether to use GPU for ASR processing
+  # Requires CUDA and compatible PyTorch installation
+  use_gpu: false
+  
+  # Model revision for FunASR
+  # Check FunASR documentation for available versions
+  model_revision: "v2.0.4"
+
+# Output Configuration
+output:
+  # Filename for the CSV output file
+  csv_filename: "response_times_auto.csv"
+  
+  # Whether to save individual speech segments
+  # Setting to false reduces disk usage
+  save_segments: true
+  
+  # Directory to save speech segments
+  segments_dir: "segments_auto"
+  
+  # Number of decimal places for time display
+  precision_display: 2
+
+# Processing Configuration
+processing:
+  # Whether to use caching for intermediate results
+  # Caching speeds up repeated processing but uses disk space
+  use_cache: true
+  
+  # Directory for cache files
+  cache_dir: "./cache"
+  
+  # Logging level
+  # Options: 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'
+  log_level: "INFO"
+
+# Performance Optimization Configuration
+performance:
+  # Batch size for processing multiple segments
+  # Larger values improve throughput but use more memory
+  batch_size: 100
+  
+  # Number of parallel processes for CPU processing
+  # Set to 0 to use all available CPU cores
+  num_processes: 0
+  
+  # Whether to use memory mapping for large audio files
+  # Reduces memory usage for large files
+  use_memory_mapping: true
+  
+  # Maximum memory usage in MB
+  # Process will fail if memory usage exceeds this limit
+  max_memory_mb: 8192
+
+# Quality Control Configuration
+quality_control:
+  # Enable quality checks
+  quality_checks: true
+  
+  # Minimum confidence threshold for ASR results
+  # Results below this threshold will be flagged
+  asr_confidence_threshold: 0.8
+  
+  # Maximum allowed response time in milliseconds
+  # Responses longer than this will be flagged
+  max_response_time_ms: 5000
+  
+  # Minimum allowed response time in milliseconds
+  # Responses shorter than this will be flagged
+  min_response_time_ms: 100
+  
+  # Whether to validate segment continuity
+  segment_continuity_check: true
+  
+  # Whether to check for overlapping segments
+  overlap_check: true
+
+# Experimental Features Configuration
+experimental:
+  # Enable experimental features
+  # Use with caution - features may be unstable
+  enable_experimental: false
+  
+  # Experimental onset detection methods
+  experimental_methods: []
+  
+  # Whether to try new clustering algorithms
+  experimental_clustering: false
+  
+  # Whether to enable real-time processing mode
+  real_time_mode: false
